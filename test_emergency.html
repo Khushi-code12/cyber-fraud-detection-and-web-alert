@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emergency Lockdown Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #1a1a2e; color: white; }
+        .emergency-btn {
+            background: linear-gradient(135deg, #ff1744, #d50000);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 16px 24px;
+            border-radius: 12px;
+            border: 3px solid #ff5722;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse-emergency 2s infinite;
+        }
+        @keyframes pulse-emergency {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(255, 23, 68, 0.5), 0 0 40px rgba(255, 23, 68, 0.3);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 0 0 30px rgba(255, 23, 68, 0.8), 0 0 60px rgba(255, 23, 68, 0.5);
+            }
+        }
+        .result { margin-top: 20px; padding: 15px; border-radius: 8px; background: rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body>
+    <h1>🚨 Emergency Lockdown Test</h1>
+    <p>This page tests the emergency lockdown API functionality.</p>
+    
+    <button class="emergency-btn" onclick="triggerEmergencyLockdown()">
+        🚨 I'M BEING SCAMMED RIGHT NOW! 🚨
+    </button>
+    
+    <div id="result" class="result" style="display: none;"></div>
+
+    <script>
+        async function triggerEmergencyLockdown() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '⏳ Activating emergency lockdown...';
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/emergency-lockdown', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_email: 'test@example.com',
+                        reason: 'User reported active scam via test page'
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <h3>✅ Emergency Lockdown Activated Successfully!</h3>
+                    <p><strong>Lockdown ID:</strong> ${data.lockdown_id}</p>
+                    <p><strong>Timestamp:</strong> ${data.timestamp}</p>
+                    <p><strong>Message:</strong> ${data.message}</p>
+                    <div style="background: rgba(0, 255, 0, 0.1); padding: 10px; border-radius: 5px; margin-top: 10px;">
+                        🔒 Your accounts are now secured<br>
+                        📞 Trusted contacts have been notified<br>
+                        🛡️ Maximum protection is enabled
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <h3>❌ Emergency Lockdown Failed</h3>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                    <p>Make sure the backend server is running on http://127.0.0.1:8000</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
