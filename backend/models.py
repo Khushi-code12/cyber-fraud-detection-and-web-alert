@@ -104,12 +104,12 @@ class UserDetailResponse(BaseModel):
     email: str = Field(..., description="User email")
     created_at: str = Field(..., description="Account creation timestamp")
     is_disabled: bool = Field(..., description="Whether user is disabled")
-    disabled_at: str = Field(None, description="Timestamp when user was disabled")
+    disabled_at: Optional[str] = Field(None, description="Timestamp when user was disabled")
     analysis_count: int = Field(..., description="Total analyses by user")
     high_risk_count: int = Field(..., description="High-risk analyses by user")
     suspicious_count: int = Field(..., description="Suspicious analyses by user")
     safe_count: int = Field(..., description="Safe analyses by user")
-    last_analysis_at: str = Field(None, description="Timestamp of last analysis")
+    last_analysis_at: Optional[str] = Field(None, description="Timestamp of last analysis")
 
 
 class NotificationPreferences(BaseModel):

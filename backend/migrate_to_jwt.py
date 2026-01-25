@@ -6,7 +6,6 @@ import sqlite3
 import os
 from datetime import datetime
 from jwt_utils import generate_token
-from database import get_all_users_raw
 
 
 def migrate_users_to_jwt():
