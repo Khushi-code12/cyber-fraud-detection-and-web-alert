@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Modern Dark theme with better colors */
+:root {
+  --bg-black: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --orange: #ff6b35;
+  --orange-2: #ff8c42;
+  --orange-light: #ffa75d;
+  --accent-blue: #00d4ff;
+  --accent-green: #00ff88;
+  --accent-red: #ff4757;
+  --muted: #a0a0b0;
+  --border: #2a2a3e;
+  --success: #00d084;
+  --warning: #ffa502;
+  --error: #ff3333;
+}
+
+body {
+  background: linear-gradient(180deg, var(--bg-black) 0%, #151523 100%);
+  color: #e8e8f0;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 107, 53, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 107, 53, 0.8);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Common containers */
+.container {
+  max-width: 900px;
+  margin: 48px auto;
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(26,26,46,0.5) 0%, rgba(15,15,26,0.8) 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.05);
+  animation: fadeIn 0.3s ease;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--orange) 0%, var(--orange-2) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg-black);
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f0f0f8;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Forms */
+.input, textarea, select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(26, 26, 46, 0.5);
+  color: #e8e8f0;
+  font-family: inherit;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.input::placeholder, textarea::placeholder {
+  color: var(--muted);
+}
+
+.input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--orange);
+  background: rgba(26, 26, 46, 0.8);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input.error {
+  border-color: var(--error);
+  background: rgba(255, 51, 51, 0.05);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a0a0b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 36px;
+}
+
+select option {
+  background: var(--bg-secondary);
+  color: #e8e8f0;
+}
+
+/* Buttons */
+.button {
+  background: linear-gradient(90deg, var(--orange) 0%, var(--orange-2) 100%);
+  color: var(--bg-black);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: #e8e8f0;
+}
+
+.button.secondary:hover:not(:disabled) {
+  background: rgba(255,255,255,0.05);
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* Badges */
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.badge.safe { background: rgba(0, 208, 132, 0.15); color: var(--success); }
+.badge.suspicious { background: rgba(255, 165, 2, 0.15); color: var(--warning); }
+.badge.high { background: rgba(255, 51, 51, 0.15); color: var(--error); }
+
+.message {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  animation: slideIn 0.3s ease;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.1);
+  border-top: 2px solid var(--orange);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Loading states */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .container { margin: 24px 16px; padding: 18px; }
+  .header { flex-direction: column; align-items: flex-start; }
+  .title { font-size: 18px; }
+  .button { padding: 9px 14px; font-size: 13px; }
+}
+
+@media (max-width: 640px) {
+  .container { margin: 16px; padding: 14px; }
+  .logo { width: 38px; height: 38px; font-size: 14px; }
+  .title { font-size: 16px; }
+  textarea { min-height: 100px; }
+}
+
